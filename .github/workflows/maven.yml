@@ -28,7 +28,7 @@ jobs:
       - name: Build with Maven
         run: mvn -B package --file pom.xml
 
-      - name: Create native application image
+      - name: Create Linux application
         run: |
           jpackage \
             --type app-image \
@@ -36,15 +36,40 @@ jobs:
             --input target \
             --main-jar DocumentationFinder-1.0.jar
 
-      - name: Upload Maven JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: DocumentationFinder-JAR
-          path: target/DocumentationFinder-1.0.jar
-
-      - name: Upload native application
+      - name: Upload Linux application
         uses: actions/upload-artifact@v4
         with:
           name: DocumentationFinder-Linux
+          path: DocumentationFinder/
+
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build with Maven
+        run: mvn -B package --file pom.xml
+
+      - name: Create Windows application
+        run: |
+          jpackage `
+            --type app-image `
+            --name DocumentationFinder `
+            --input target `
+            --main-jar DocumentationFinder-1.0.jar
+
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: DocumentationFinder-Windows
           path: DocumentationFinder/
           retention-days: 30
