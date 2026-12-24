@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Starter" type="Application" factoryName="Application" nameIsGenerated="true">
+    <option name="MAIN_CLASS_NAME" value="io.eliotesta98.Core.Starter" />
+    <module name="DocumentationFinder" />
+    <option name="PROGRAM_PARAMETERS" value="&quot;last-search&quot; &quot;Material&quot;" />
+    <extension name="coverage">
+      <pattern>
+        <option name="PATTERN" value="io.eliotesta98.Core.*" />
+        <option name="ENABLED" value="true" />
+      </pattern>
+    </extension>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -46,15 +46,22 @@ public class Urls {
         StringBuilder result = new StringBuilder();
         result.append("\nUrl: ").append(url).append("\n");
         result.append("\nVersions:\n");
-        for (String version : versions) {
-            result.append(" - ").append(version).append("\n");
+        if(versions.isEmpty()) {
+            result.append("No versions found.");
+        } else {
+            for (String version : versions) {
+                result.append(" - ").append(version).append("\n");
+            }
         }
         result.append("\nLatest Version URL: ").append(latestVersionUrl).append("\n");
         result.append("\nURLs:\n");
-        for (String value : urls) {
-            result.append(" - ").append(value).append("\n");
+        if(urls.isEmpty()) {
+            result.append("No URLs found.");
+        } else {
+            for (String value : urls) {
+                result.append(" - ").append(value).append("\n");
+            }
         }
-
         return result.toString();
     }
 

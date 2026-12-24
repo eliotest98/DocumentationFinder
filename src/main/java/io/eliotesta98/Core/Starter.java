@@ -1,7 +1,7 @@
 package io.eliotesta98.Core;
 
 import io.eliotesta98.Configuration.Config;
-import io.eliotesta98.Configuration.FileLoader;
+import io.eliotesta98.Configuration.ConfigFinder;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
@@ -23,11 +23,7 @@ public class Starter {
             return;
         }
         String firstArg = args[0];
-        FileLoader fileLoader = new FileLoader(
-                "C:\\Users\\Elio Testa\\Documents\\GitHub\\DocumentationFinder\\src\\main\\resources",
-                "config.yml"
-        );
-        Config config = new Config(fileLoader.getFile());
+        Config config = new Config(ConfigFinder.find());
         switch (firstArg) {
             case "last-search":
                 System.out.println("Last search: " + config.getResults());

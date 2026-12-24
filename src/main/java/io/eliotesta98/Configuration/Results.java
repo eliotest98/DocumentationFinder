@@ -29,8 +29,12 @@ public class Results {
         StringBuilder result = new StringBuilder();
         for (String key : results.keySet()) {
             result.append("\n").append(key).append(": \n");
-            for (String value : results.get(key)) {
-                result.append(" - ").append(value).append("\n");
+            if(results.isEmpty()) {
+                result.append("No results found.");
+            } else {
+                for (String value : results.get(key)) {
+                    result.append(" - ").append(value).append("\n");
+                }
             }
         }
         return result.toString();
