@@ -28,9 +28,23 @@ jobs:
       - name: Build with Maven
         run: mvn -B package --file pom.xml
 
-      - name: Upload Maven artifact
+      - name: Create native application image
+        run: |
+          jpackage \
+            --type app-image \
+            --name DocumentationFinder \
+            --input target \
+            --main-jar DocumentationFinder-1.0.jar
+
+      - name: Upload Maven JAR
         uses: actions/upload-artifact@v4
         with:
           name: DocumentationFinder-JAR
-          path: target/*.jar
+          path: target/DocumentationFinder-1.0.jar
+
+      - name: Upload native application
+        uses: actions/upload-artifact@v4
+        with:
+          name: DocumentationFinder-Linux
+          path: DocumentationFinder/
           retention-days: 30
